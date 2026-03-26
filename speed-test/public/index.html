@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeedPulse Pro – Network Performance Analyzer</title>
+  <meta name="description"
+    content="Advanced internet speed test with jitter, packet loss, quality rating, and PDF report export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ─── HEADER ─────────────────────────────────────────────── -->
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" width="28" height="28">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="url(#hg)" stroke-width="3" />
+          <path d="M16 6 L16 16 L24 20" fill="none" stroke="url(#hg)" stroke-width="2.5" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Speed<span class="accent">Pulse</span> <span class="pro-badge">PRO</span></span>
+      </div>
+      <div class="header-right">
+        <span id="connection-type" class="conn-badge hidden"></span>
+        <button id="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon sun" viewBox="0 0 24 24" width="20" height="20">
+            <circle cx="12" cy="12" r="5" fill="currentColor" />
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </g>
+          </svg>
+          <svg class="icon moon" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ─── ISP BAR ──────────────────────────────────────────── -->
+    <section id="isp-bar">
+      <div class="isp-item"><span class="isp-label">IP</span><span id="isp-ip" class="isp-value">—</span></div>
+      <div class="isp-divider"></div>
+      <div class="isp-item"><span class="isp-label">ISP</span><span id="isp-name" class="isp-value">—</span></div>
+      <div class="isp-divider"></div>
+      <div class="isp-item"><span class="isp-label">Location</span><span id="isp-location" class="isp-value">—</span>
+      </div>
+    </section>
+
+    <!-- ─── SERVER SELECTION ─────────────────────────────────── -->
+    <section id="server-section">
+      <h2 class="section-title" id="server-title">Select Server</h2>
+      <div class="server-grid">
+        <div class="server-card glass" data-idx="0">
+          <div class="server-dot"></div>
+          <div class="server-info"><span class="server-name">Cloudflare CDN</span><span class="server-loc">Global
+              Edge</span></div>
+          <span class="server-ping" id="srv-ping-0">—</span>
+        </div>
+        <div class="server-card glass" data-idx="1">
+          <div class="server-dot"></div>
+          <div class="server-info"><span class="server-name">Cloudflare Trace</span><span class="server-loc">Edge
+              Network</span></div>
+          <span class="server-ping" id="srv-ping-1">—</span>
+        </div>
+        <div class="server-card glass" data-idx="2">
+          <div class="server-dot"></div>
+          <div class="server-info"><span class="server-name">Local Gateway</span><span class="server-loc">This
+              Machine</span></div>
+          <span class="server-ping" id="srv-ping-2">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── MAIN TEST CARD ──────────────────────────────────── -->
+    <section id="test-section">
+      <div class="test-card glass">
+        <!-- Phase indicators -->
+        <div class="phases">
+          <div class="phase" id="ph-server"><span class="phase-dot"></span>Server</div>
+          <div class="phase-line"></div>
+          <div class="phase" id="ph-latency"><span class="phase-dot"></span>Latency</div>
+          <div class="phase-line"></div>
+          <div class="phase" id="ph-download"><span class="phase-dot"></span>Download</div>
+          <div class="phase-line"></div>
+          <div class="phase" id="ph-upload"><span class="phase-dot"></span>Upload</div>
+        </div>
+
+        <div id="status-text" class="status-text">Ready to test your connection</div>
+
+        <!-- Spinner -->
+        <div id="spinner" class="spinner hidden">
+          <svg viewBox="0 0 50 50">
+            <circle cx="25" cy="25" r="20" fill="none" stroke="url(#sg)" stroke-width="4" stroke-linecap="round"
+              stroke-dasharray="90 150">
+              <animateTransform attributeName="transform" type="rotate" dur="1s" from="0 25 25" to="360 25 25"
+                repeatCount="indefinite" />
+            </circle>
+            <defs>
+              <linearGradient id="sg">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#06b6d4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Gauge -->
+        <div class="gauge-wrapper">
+          <canvas id="gauge" width="400" height="240"></canvas>
+          <div class="gauge-reading">
+            <span id="speed-value" class="speed-number">0.00</span>
+            <span class="speed-unit">Mbps</span>
+          </div>
+        </div>
+
+        <!-- Bandwidth graph -->
+        <div class="bw-graph-wrap">
+          <canvas id="bw-graph" height="70"></canvas>
+        </div>
+
+        <button id="start-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <span>Start Test</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ─── RESULTS ──────────────────────────────────────────── -->
+    <section id="results-section" class="hidden">
+      <h2 class="section-title">Test Results</h2>
+      <div class="results-grid">
+        <div class="result-card glass">
+          <div class="result-icon ping-ic"><svg viewBox="0 0 24 24" width="22" height="22">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+              <polyline points="12 6 12 12 16 14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" />
+            </svg></div>
+          <span class="result-label">Ping</span>
+          <span id="res-ping" class="result-value">—</span>
+          <span class="result-unit">ms</span>
+          <span id="res-ping-detail" class="result-detail"></span>
+        </div>
+        <div class="result-card glass">
+          <div class="result-icon down-ic"><svg viewBox="0 0 24 24" width="22" height="22">
+              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" fill="currentColor" />
+            </svg></div>
+          <span class="result-label">Download</span>
+          <span id="res-download" class="result-value">—</span>
+          <span class="result-unit">Mbps</span>
+        </div>
+        <div class="result-card glass">
+          <div class="result-icon up-ic"><svg viewBox="0 0 24 24" width="22" height="22">
+              <path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z" fill="currentColor" />
+            </svg></div>
+          <span class="result-label">Upload</span>
+          <span id="res-upload" class="result-value">—</span>
+          <span class="result-unit">Mbps</span>
+        </div>
+        <div class="result-card glass">
+          <div class="result-icon jitter-ic"><svg viewBox="0 0 24 24" width="22" height="22">
+              <polyline points="4 18 8 10 12 16 16 8 20 14" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg></div>
+          <span class="result-label">Jitter</span>
+          <span id="res-jitter" class="result-value">—</span>
+          <span class="result-unit">ms</span>
+        </div>
+        <div class="result-card glass">
+          <div class="result-icon loss-ic"><svg viewBox="0 0 24 24" width="22" height="22">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"
+                fill="currentColor" />
+            </svg></div>
+          <span class="result-label">Packet Loss</span>
+          <span id="res-loss" class="result-value">—</span>
+          <span class="result-unit">%</span>
+        </div>
+        <div class="result-card glass">
+          <div class="result-icon stab-ic"><svg viewBox="0 0 24 24" width="22" height="22">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                fill="currentColor" />
+            </svg></div>
+          <span class="result-label">Stability</span>
+          <span id="res-stability" class="result-value">—</span>
+          <span class="result-unit">/ 100</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── QUALITY RATING ───────────────────────────────────── -->
+    <section id="quality-section" class="hidden">
+      <div class="quality-card glass">
+        <div class="grade-badge" id="grade-badge">—</div>
+        <div class="grade-info">
+          <span class="grade-rating" id="grade-rating">—</span>
+          <span class="grade-desc" id="grade-desc">Run a test to see your rating</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:28px">Recommendations</h2>
+      <div class="rec-grid">
+        <div class="rec-card glass" id="rec-gaming">
+          <span class="rec-emoji">🎮</span>
+          <span class="rec-name">Gaming</span>
+          <span class="rec-status" id="rec-gaming-status">—</span>
+        </div>
+        <div class="rec-card glass" id="rec-streaming">
+          <span class="rec-emoji">📺</span>
+          <span class="rec-name">Streaming</span>
+          <span class="rec-status" id="rec-streaming-status">—</span>
+        </div>
+        <div class="rec-card glass" id="rec-video">
+          <span class="rec-emoji">📹</span>
+          <span class="rec-name">Video Calling</span>
+          <span class="rec-status" id="rec-video-status">—</span>
+        </div>
+        <div class="rec-card glass" id="rec-browsing">
+          <span class="rec-emoji">🌐</span>
+          <span class="rec-name">Browsing</span>
+          <span class="rec-status" id="rec-browsing-status">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ACTION BUTTONS ───────────────────────────────────── -->
+    <section id="actions-section" class="hidden">
+      <button id="export-btn" class="action-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+        </svg>
+        Export PDF Report
+      </button>
+      <button id="copy-btn" class="action-btn secondary">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path
+            d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+        </svg>
+        Copy Results
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <p>SpeedPulse Pro &copy; 2026 &mdash; Advanced Network Performance Analyzer</p>
+  </footer>
+
+  <!-- CDN libs for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
