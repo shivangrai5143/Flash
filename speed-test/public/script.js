@@ -496,7 +496,7 @@
         doc.text('Network Quality', 16, y);
         y += 10;
         doc.setFontSize(11); doc.setFont('helvetica', 'normal');
-        doc.text(`Grade: ${q.grade} (${q.rating}) — Score: ${q.score}/100`, 16, y);
+        doc.text(`Grade: ${q.grade} (${q.rating}) - Score: ${q.score}/100`, 16, y);
 
         // Recommendations
         y += 14;
@@ -520,7 +520,7 @@
         const r = results;
         const q = calcQuality(r);
         const text = [
-            '⚡ SpeedPulse Pro — Network Report',
+            '⚡ SpeedPulse Pro - Network Report',
             `Date: ${new Date().toLocaleString()}`,
             `ISP: ${r.isp} | Location: ${r.location}`,
             '',
@@ -547,9 +547,9 @@
         try {
             const res = await fetch('https://ipapi.co/json/');
             const d = await res.json();
-            $('#isp-ip').textContent = d.ip || '—';
-            $('#isp-name').textContent = d.org || '—';
-            $('#isp-location').textContent = [d.city, d.country_name].filter(Boolean).join(', ') || '—';
+            $('#isp-ip').textContent = d.ip || '-';
+            $('#isp-name').textContent = d.org || '-';
+            $('#isp-location').textContent = [d.city, d.country_name].filter(Boolean).join(', ') || '-';
         } catch {
             $('#isp-ip').textContent = 'N/A';
             $('#isp-name').textContent = 'N/A';
