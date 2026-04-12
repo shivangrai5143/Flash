@@ -47,6 +47,10 @@ app.post('/upload', express.raw({ type: '*/*', limit: '20mb' }), (req, res) => {
 });
 
 // ─── START ───────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`⚡ SpeedPulse Pro running at http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`⚡ SpeedPulse Pro running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

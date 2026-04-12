@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/ping",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/download",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/upload",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/",
+      "destination": "/public/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/public/$1"
+    }
+  ]
+}
