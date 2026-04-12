@@ -14,11 +14,11 @@
     },
     {
       "source": "/",
-      "destination": "/public/index.html"
+      "destination": "/speed-test/public/index.html"
     },
     {
       "source": "/(.*)",
-      "destination": "/public/$1"
+      "destination": "/speed-test/public/$1"
     }
   ]
 }
